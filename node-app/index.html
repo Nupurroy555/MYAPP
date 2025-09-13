@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My App - Users & Products</title>
+</head>
+<body>
+  <h2>Users (from Node.js)</h2>
+  <pre id="users">Loading users...</pre>
+
+  <h2>Products (from Python)</h2>
+  <pre id="products">Loading products...</pre>
+
+  <script>
+    // Fetch from Node.js
+    fetch("http://localhost:3000/users")
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("users").textContent = JSON.stringify(data, null, 2);
+      })
+      .catch(err => {
+        document.getElementById("users").textContent = "Error fetching users: " + err;
+      });
+
+    // Fetch from Python
+    fetch("http://127.0.0.1:5000/products")
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("products").textContent = JSON.stringify(data, null, 2);
+      })
+      .catch(err => {
+        document.getElementById("products").textContent = "Error fetching products: " + err;
+      });
+  </script>
+</body>
+</html>
+
+
